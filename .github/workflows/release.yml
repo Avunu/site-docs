@@ -54,7 +54,7 @@ jobs:
       - name: Mint the GitHub App's token
         if: ${{ steps.app.outputs.enabled == 'true' }}
         id: app-token
-        uses: actions/create-github-app-token@v3.3.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ vars.AVUNU_CI_APP_ID }}
           private-key: ${{ secrets.AVUNU_CI_PRIVATE_KEY }}
