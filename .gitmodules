@@ -68,6 +68,11 @@
 	url = https://github.com/Avunu/messaging.git
 	branch = main
 	shallow = true
+[submodule "projects/nixos-dev-workstation"]
+	path = projects/nixos-dev-workstation
+	url = https://github.com/Avunu/nixos-dev-workstation.git
+	branch = main
+	shallow = true
 [submodule "projects/nixos-micro-desktop"]
 	path = projects/nixos-micro-desktop
 	url = https://github.com/Avunu/nixos-micro-desktop.git

@@ -200,6 +200,17 @@
       "docs": "docs"
     },
     {
+      "path": "nixos-dev-workstation",
+      "slug": "nixos-dev-workstation",
+      "name": "NixOS Development Workstation",
+      "tagline": "The NixOS workstation module, and the host repository that installs and keeps each machine on it.",
+      "platform": "nixos",
+      "repo": "https://github.com/Avunu/nixos-dev-workstation",
+      "license": "MIT",
+      "branch": "main",
+      "docs": "docs"
+    },
+    {
       "path": "nixos-micro-desktop",
       "slug": "nixos-micro-desktop",
       "name": "NixOS Micro Desktop",
