@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/Avunu/site-docs/compare/v0.4.2...v0.5.0) (2026-12-05)
+
+
+### Features
+
+* register nixos-dev-workstation ([#300](https://github.com/Avunu/site-docs/issues/300)) ([dbf7c22](https://github.com/Avunu/site-docs/commit/dbf7c22cb697c73a54e2cb823d4ceabcebd7e91d))
+
 ## [0.4.2](https://github.com/Avunu/site-docs/compare/v0.4.1...v0.4.2) (2026-11-27)
 
 
