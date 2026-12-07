@@ -173,22 +173,28 @@ export function walkFiles(dir: string, o: WalkOptions): WalkResult {
         });
         return;
       }
-      descend(abs, rel, real);
+      descend(rel, real);
     } else {
       skipped.push({ path: rel, reason: "a symbolic link to something that is not a file" });
     }
   };
 
-  const descend = (abs: string, rel: string, real: string): void => {
+  /**
+   * Lists a folder through its real path, never through the links that led to it: a path that runs
+   * through a chain of links is resolved by the kernel from its start on every read, and the kernel
+   * gives up with ELOOP once it has followed too many links (40 on Linux). Through the real path, each
+   * read follows at most the one link that the entry itself is.
+   */
+  const descend = (rel: string, real: string): void => {
     chain.add(real);
-    for (const entry of readdirSync(abs, { withFileTypes: true })) {
+    for (const entry of readdirSync(real, { withFileTypes: true })) {
       if (++read > limit) {
         throw new Error(
           `${dir} has more than ${limit} files and folders once symbolic links are followed: ` +
             "a link that leads back to folders that are listed already? Refusing to walk it",
         );
       }
-      const childAbs = join(abs, entry.name);
+      const childAbs = join(real, entry.name);
       const childRel = rel === "" ? entry.name : `${rel}/${entry.name}`;
       if (entry.isSymbolicLink()) {
         follow(childAbs, childRel);
@@ -203,7 +209,7 @@ export function walkFiles(dir: string, o: WalkOptions): WalkResult {
           });
           continue;
         }
-        descend(childAbs, childRel, childReal);
+        descend(childRel, childReal);
       } else if (entry.isFile()) {
         files.push(childRel);
       } else {
@@ -213,7 +219,7 @@ export function walkFiles(dir: string, o: WalkOptions): WalkResult {
     chain.delete(real);
   };
 
-  descend(top, "", topReal);
+  descend("", topReal);
   files.sort();
   skipped.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
   return { files, skipped };
