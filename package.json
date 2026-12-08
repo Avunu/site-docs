@@ -25,10 +25,10 @@
     "docs:check": "node build/cli.js check"
   },
   "dependencies": {
-    "@jxsuite/compiler": "11.1.2",
-    "@jxsuite/parser": "5.2.3",
-    "@jxsuite/runtime": "9.0.3",
-    "@jxsuite/search": "0.6.8",
+    "@jxsuite/compiler": "11.2.1",
+    "@jxsuite/parser": "5.3.0",
+    "@jxsuite/runtime": "9.1.0",
+    "@jxsuite/search": "0.6.9",
     "yaml": "2.9.1"
   },
   "devDependencies": {
