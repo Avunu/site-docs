@@ -277,6 +277,17 @@
       "docs": "docs"
     },
     {
+      "path": "rakazo-nix",
+      "slug": "rakazo-nix",
+      "name": "rakazo-nix",
+      "tagline": "Runs and develops Rakazo, an AI assistant platform, on NixOS, with a development shell and desktop and server modules.",
+      "platform": "nixos",
+      "repo": "https://github.com/Avunu/rakazo-nix",
+      "license": "MIT",
+      "branch": "main",
+      "docs": "docs"
+    },
+    {
       "path": "repair-addons",
       "slug": "repair-addons",
       "name": "Avunu repair addons",
