@@ -10,7 +10,7 @@
 	shallow = true
 [submodule "projects/cloudflare-email"]
 	path = projects/cloudflare-email
-	url = https://github.com/Avunu/cloudflare-email-relay.git
+	url = https://github.com/Avunu/cloudflare-email.git
 	branch = main
 	shallow = true
 [submodule "projects/cloudflare-email-delivery"]
