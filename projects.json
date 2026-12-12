@@ -43,7 +43,7 @@
       "name": "Cloudflare Email",
       "tagline": "Email for Frappe, ERPNext, Odoo and WordPress without SMTP or IMAP: sent through the Cloudflare API, received through a relay that stores every message before it delivers it.",
       "platform": "general",
-      "repo": "https://github.com/Avunu/cloudflare-email-relay",
+      "repo": "https://github.com/Avunu/cloudflare-email",
       "license": "MIT",
       "branch": "main",
       "docs": "docs"
