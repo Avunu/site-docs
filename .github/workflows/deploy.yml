@@ -61,7 +61,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: "24"
           package-manager-cache: false # a restored cache is an input to a build that is about to be deployed
