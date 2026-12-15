@@ -298,6 +298,17 @@
       "branch": "18.0"
     },
     {
+      "path": "samba-nix",
+      "slug": "samba-nix",
+      "name": "samba-nix",
+      "tagline": "A Samba Active Directory domain controller declared as NixOS modules, with its accounts, groups, password policy and certificate in the configuration.",
+      "platform": "nixos",
+      "repo": "https://github.com/Avunu/samba-nix",
+      "license": "MIT",
+      "branch": "main",
+      "docs": "docs"
+    },
+    {
       "path": "server-tools-addons",
       "slug": "server-tools-addons",
       "name": "Avunu server tools addons",

@@ -187,3 +187,7 @@
 	path = projects/rakazo-nix
 	url = https://github.com/Avunu/rakazo-nix
 	branch = main
+[submodule "projects/samba-nix"]
+	path = projects/samba-nix
+	url = https://github.com/Avunu/samba-nix
+	branch = main
