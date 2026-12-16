@@ -183,9 +183,9 @@
 	url = https://github.com/Avunu/vertical-auto-repair-addons.git
 	branch = 18.0
 	shallow = true
-[submodule "projects/rakazo-nix"]
-	path = projects/rakazo-nix
-	url = https://github.com/Avunu/rakazo-nix
+[submodule "projects/nixos-rakazo"]
+	path = projects/nixos-rakazo
+	url = https://github.com/Avunu/nixos-rakazo
 	branch = main
 [submodule "projects/nixos-samba-dc"]
 	path = projects/nixos-samba-dc

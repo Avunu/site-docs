@@ -74,7 +74,7 @@
       "path": "devops-nix",
       "slug": "devops-nix",
       "name": "devops-nix",
-      "tagline": "The shared Nix base for frappe-nix, odoo-nix, wordpress-nix, rakazo-nix and samba-nix: secrets, backups, devguard, dev-shell and NixOS pieces, checks and shared conventions.",
+      "tagline": "The shared Nix base for frappe-nix, odoo-nix, wordpress-nix, nixos-rakazo and nixos-samba-dc: secrets, backups, devguard, dev-shell and NixOS pieces, checks and shared conventions.",
       "platform": "nixos",
       "repo": "https://github.com/Avunu/devops-nix",
       "license": "MIT",
@@ -288,12 +288,12 @@
       "docs": "docs"
     },
     {
-      "path": "rakazo-nix",
-      "slug": "rakazo-nix",
-      "name": "rakazo-nix",
+      "path": "nixos-rakazo",
+      "slug": "nixos-rakazo",
+      "name": "nixos-rakazo",
       "tagline": "Runs and develops Rakazo, an AI assistant platform, on NixOS, with a development shell and desktop and server modules.",
       "platform": "nixos",
-      "repo": "https://github.com/Avunu/rakazo-nix",
+      "repo": "https://github.com/Avunu/nixos-rakazo",
       "license": "MIT",
       "branch": "main",
       "docs": "docs"
