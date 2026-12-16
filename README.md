@@ -30,7 +30,7 @@ npm run build
 node build/cli.js build
 ```
 
-You need Node 22.19.0 or newer (CI uses 24). The command writes the whole site to `dist/`; serve it with any static file server:
+You need Node 26.0.0 or newer (CI uses 26). The command writes the whole site to `dist/`; serve it with any static file server:
 
 ```bash
 python3 -m http.server --directory dist 8000

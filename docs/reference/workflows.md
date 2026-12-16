@@ -22,7 +22,7 @@ Name: **Docs site**. It builds and checks the whole site, and when the repositor
 
 Triggers: a push to `main` that touches the submodules (`projects/**`, `.gitmodules`), the registry (`projects.json`), this repository's own pages (`docs/**`), the shell (`site/**`), the tool (`src/**`), the package and TypeScript files or the workflow itself; and `workflow_dispatch`. One run per branch at a time, never cancelled half way.
 
-- **Build job** (`contents: read`, no secret). Checks out the repository with its submodules, shallow and without leaving credentials behind. Sets up Node 24 with no cache. `npm ci --ignore-scripts`, `npm run build`, then `CI=true node build/cli.js check`, which writes the site to `dist` and reports its path as the step output `dist`. Uploads that folder as the Pages artifact, only when publishing is on.
+- **Build job** (`contents: read`, no secret). Checks out the repository with its submodules, shallow and without leaving credentials behind. Sets up Node 26 with no cache. `npm ci --ignore-scripts`, `npm run build`, then `CI=true node build/cli.js check`, which writes the site to `dist` and reports its path as the step output `dist`. Uploads that folder as the Pages artifact, only when publishing is on.
 - **Deploy job** (`pages: write`, `id-token: write`, environment `github-pages`). Runs only when `DOCS_SITE_ENABLED` is `true` on the default branch and the build passed. It configures Pages and deploys the artifact the build job made. It runs none of this repository's code and none of any project's.
 
 Until `DOCS_SITE_ENABLED` is `true` the workflow builds and checks and publishes nothing.
@@ -33,7 +33,7 @@ Name: **Bump projects**. A pull workflow: this repository reads each project's r
 
 Triggers: a schedule at minutes 7 and 37 of every hour, and `workflow_dispatch` with the optional input `project` (a registry path such as `frappe-nix`) to bump only that project.
 
-1. Check out the default branch without submodules, set up Node 24.
+1. Check out the default branch without submodules, set up Node 26.
 2. Run `node scripts/bump-submodules.mjs`. For each non-local project in `projects.json` the target is the commit of the tag of its latest non-prerelease GitHub Release; a project with no release gets the head of its `branch`. The script changes only the index of the checkout (the submodule pointers) and writes a JSON report and the Markdown for the pull request. A project whose lookup fails is reported and skipped; the others still bump. The options are `--project`, `--registry`, `--json`, `--summary` and `--dry-run`, which resolves and reports without changing the index.
 3. When anything moved: commit the pointers on a branch `bump/projects` rebuilt from the default branch, push it with a lease (only that branch, never the default branch), open or update the one pull request `chore(docs): bump N project(s)` and turn on auto-merge.
 4. When nothing is left to bump and no lookup failed, close the open bump pull request.

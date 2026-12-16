@@ -10,7 +10,7 @@ There is no development server. A build takes a few seconds for one project, so 
 
 ## Build the tool once
 
-From a clone of this repository, with Node 22.19.0 or newer:
+From a clone of this repository, with Node 26.0.0 or newer:
 
 ```bash
 npm ci --ignore-scripts
