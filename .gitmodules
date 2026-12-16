@@ -128,11 +128,20 @@
 	url = https://github.com/Avunu/devops-nix.git
 	branch = main
 	shallow = true
+[submodule "projects/nixos-rakazo"]
+	path = projects/nixos-rakazo
+	url = https://github.com/Avunu/nixos-rakazo
+	branch = main
 [submodule "projects/nixos-router"]
 	path = projects/nixos-router
 	url = https://github.com/Avunu/nixos-router.git
 	branch = develop
 	shallow = true
+[submodule "projects/nixos-samba-dc"]
+	path = projects/nixos-samba-dc
+	url = https://github.com/Avunu/nixos-samba-dc
+	branch = main
+
 [submodule "projects/web-addons"]
 	path = projects/web-addons
 	url = https://github.com/Avunu/web-addons.git
@@ -183,11 +192,3 @@
 	url = https://github.com/Avunu/vertical-auto-repair-addons.git
 	branch = 18.0
 	shallow = true
-[submodule "projects/nixos-rakazo"]
-	path = projects/nixos-rakazo
-	url = https://github.com/Avunu/nixos-rakazo
-	branch = main
-[submodule "projects/nixos-samba-dc"]
-	path = projects/nixos-samba-dc
-	url = https://github.com/Avunu/nixos-samba-dc
-	branch = main
