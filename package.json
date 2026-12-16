@@ -14,32 +14,36 @@
   "type": "module",
   "scripts": {
     "build": "npm run clean && tsc -p tsconfig.build.json",
-    "clean": "node -e \"require('node:fs').rmSync('build',{recursive:true,force:true})\"",
-    "format": "oxfmt -c .oxfmtrc.json .",
-    "format:check": "oxfmt -c .oxfmtrc.json --check .",
-    "lint": "oxlint -c .oxlintrc.json .",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "clean": "node -e \"require('node:fs').rmSync('build',{recursive:true,force:true})\"",
     "docs:build": "node build/cli.js build",
-    "docs:check": "node build/cli.js check"
+    "docs:check": "node build/cli.js check",
+    "format:check": "oxfmt -c .oxfmtrc.json --check .",
+    "format": "oxfmt -c .oxfmtrc.json .",
+    "lint": "oxlint -c .oxlintrc.json .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "upgrade": "npx npm-check-updates -u && npm install && npm audit fix"
   },
   "dependencies": {
-    "@jxsuite/compiler": "11.4.0",
-    "@jxsuite/parser": "5.4.0",
-    "@jxsuite/runtime": "9.2.1",
-    "@jxsuite/search": "0.6.11",
+    "@jxsuite/compiler": "11.5.0",
+    "@jxsuite/parser": "5.4.1",
+    "@jxsuite/runtime": "9.3.0",
+    "@jxsuite/search": "0.6.12",
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^26.6.12",
     "ajv": "8.20.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=26.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

@@ -39,7 +39,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: "24"
+          node-version: "26"
           package-manager-cache: false
       - name: Install the locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -72,7 +72,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: "24"
+          node-version: "26"
           package-manager-cache: false
       - name: Install the locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -100,7 +100,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: "24"
+          node-version: "26"
           package-manager-cache: false
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2.2.0
@@ -183,7 +183,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: "24"
+          node-version: "26"
           package-manager-cache: false
       # The title reaches the script through the environment: it is written by whoever opens the pull
       # request and must never be interpolated into the command line.
@@ -238,7 +238,7 @@ jobs:
         if: ${{ steps.changes.outputs.relevant == 'true' }}
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: "24"
+          node-version: "26"
           package-manager-cache: false
       - name: Install the locked dependencies
         if: ${{ steps.changes.outputs.relevant == 'true' }}

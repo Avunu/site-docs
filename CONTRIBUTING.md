@@ -4,7 +4,7 @@ Thank you for helping. This repository builds the one documentation site of ever
 
 ## Set up
 
-You need Node 22.19.0 or newer (24 is what CI builds with) and npm. Bun 1.4 or newer is optional and only used by the browser suites in `verify/`.
+You need Node 26.0.0 or newer (26 is what CI builds with) and npm. Bun 1.4 or newer is optional and only used by the browser suites in `verify/`.
 
 ```bash
 git clone --recurse-submodules https://github.com/Avunu/site-docs

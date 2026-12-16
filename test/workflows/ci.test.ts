@@ -63,12 +63,12 @@ describe("ci.yml", () => {
     },
   );
 
-  test("the Windows row is informational: unit tests only, on Node 24, and it can never fail the run", () => {
+  test("the Windows row is informational: unit tests only, on Node 26, and it can never fail the run", () => {
     const windows = jobs.windows;
     expect(windows?.["runs-on"]).toBe("windows-latest");
     expect(windows?.["continue-on-error"]).toBe(true);
     const node = windows?.steps?.find((step) => step.uses?.startsWith("actions/setup-node@"));
-    expect(node?.with).toMatchObject({ "node-version": "24" });
+    expect(node?.with).toMatchObject({ "node-version": "26" });
     expect(windows?.steps?.map((step) => step.run)).toContain("npm test -- --project unit");
   });
 

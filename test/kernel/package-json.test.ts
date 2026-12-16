@@ -39,7 +39,7 @@ describe("package.json", () => {
 
   test("the development tools are pinned exactly (@types/node follows the Node floor)", () => {
     for (const [dependency, range] of Object.entries(pkg.devDependencies)) {
-      if (dependency === "@types/node") expect(range).toMatch(/^\^22\.\d+\.\d+$/);
+      if (dependency === "@types/node") expect(range).toMatch(/^\^26\.\d+\.\d+$/);
       else expect(range, dependency).toMatch(EXACT);
     }
     for (const tool of ["oxfmt", "oxlint", "typescript", "vitest", "ajv"]) {
@@ -67,7 +67,7 @@ describe("package.json", () => {
   test("MIT, ESM and the Node floor", () => {
     expect(pkg.license).toBe("MIT");
     expect(pkg.type).toBe("module");
-    expect(pkg.engines).toEqual({ node: ">=22.19.0" });
+    expect(pkg.engines).toEqual({ node: ">=26.0.0" });
   });
 
   test("the scripts every pipeline calls exist", () => {

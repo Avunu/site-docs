@@ -41,12 +41,12 @@ A project keeps a `docs/` folder with a `README.md` in it, and nothing else of t
 
 ## Requirements
 
-| What                                 | Needs                                         |
-| ------------------------------------ | --------------------------------------------- |
-| Building the site                    | Node 22.19.0 or newer; CI always uses Node 24 |
-| Cloning with the projects            | `git` with submodule support                  |
-| The script that bumps the submodules | `git`, and `gh` logged in                     |
-| Operating system                     | Linux or macOS; Windows is not supported      |
+| What                                 | Needs                                        |
+| ------------------------------------ | -------------------------------------------- |
+| Building the site                    | Node 26.0.0 or newer; CI always uses Node 26 |
+| Cloning with the projects            | `git` with submodule support                 |
+| The script that bumps the submodules | `git`, and `gh` logged in                    |
+| Operating system                     | Linux or macOS; Windows is not supported     |
 
 ## Where to go next
 

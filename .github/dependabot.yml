@@ -43,7 +43,7 @@ updates:
         dependency-type: development
         patterns: ["*"]
     ignore:
-      # The types follow the Node floor (22.19) the build supports, not the newest Node.
+      # The types follow the Node floor (26.0) the build supports, not the newest Node.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
     commit-message:
