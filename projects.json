@@ -255,6 +255,17 @@
       "docs": "docs"
     },
     {
+      "path": "nixos-samba-dc",
+      "slug": "nixos-samba-dc",
+      "name": "nixos-samba-dc",
+      "tagline": "A Samba Active Directory domain controller, declared as NixOS modules.",
+      "platform": "nixos",
+      "repo": "https://github.com/Avunu/nixos-samba-dc",
+      "license": "MIT",
+      "branch": "main",
+      "docs": "docs"
+    },
+    {
       "path": "odoo-nix",
       "slug": "odoo-nix",
       "name": "odoo-nix",
