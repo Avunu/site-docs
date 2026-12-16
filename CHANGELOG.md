@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.0](https://github.com/Avunu/site-docs/compare/v0.4.2...v0.5.0) (2026-12-16)
+
+
+### Features
+
+* build Cloudflare Email from its suite repository, Avunu/cloudflare-email ([#323](https://github.com/Avunu/site-docs/issues/323)) ([36f91a5](https://github.com/Avunu/site-docs/commit/36f91a55bc3112ba1629cf57129ba1f1a59d8234))
+* register nixos-dev-workstation ([#300](https://github.com/Avunu/site-docs/issues/300)) ([dbf7c22](https://github.com/Avunu/site-docs/commit/dbf7c22cb697c73a54e2cb823d4ceabcebd7e91d))
+* register nixos-rakazo and nixos-samba-dc ([#336](https://github.com/Avunu/site-docs/issues/336)) ([b895c77](https://github.com/Avunu/site-docs/commit/b895c77aaefc47c9012613e31a7c546ccbeee204))
+* register nixos-samba-dc ([#331](https://github.com/Avunu/site-docs/issues/331)) ([70b978f](https://github.com/Avunu/site-docs/commit/70b978ff3fdcc9bb6d8fa79fad412648d66196f3))
+* register rakazo-nix ([#319](https://github.com/Avunu/site-docs/issues/319)) ([e9c0b4d](https://github.com/Avunu/site-docs/commit/e9c0b4d6c944ce5f784c51200ee1373007ba9f49))
+* rename python-devops-nix to devops-nix ([#328](https://github.com/Avunu/site-docs/issues/328)) ([1e379e0](https://github.com/Avunu/site-docs/commit/1e379e091268d0841fcb25fec0271e9f269db998))
+
+
+### Bug Fixes
+
+* **deps:** Bump the jx group with 4 updates ([#308](https://github.com/Avunu/site-docs/issues/308)) ([2ab2872](https://github.com/Avunu/site-docs/commit/2ab28723534b7ceb511022dfbe36810ba57f9824))
+* **deps:** Bump the jx group with 4 updates ([#325](https://github.com/Avunu/site-docs/issues/325)) ([c400463](https://github.com/Avunu/site-docs/commit/c400463c05cfa1b97910acedbe2a9f81d02991ee))
+
 ## [0.4.2](https://github.com/Avunu/site-docs/compare/v0.4.1...v0.4.2) (2026-11-27)
 
 
