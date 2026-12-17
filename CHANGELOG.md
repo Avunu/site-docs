@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/Avunu/site-docs/compare/v0.5.0...v0.6.0) (2026-12-17)
+
+
+### Features
+
+* register nixos-cluster-orchestration ([#346](https://github.com/Avunu/site-docs/issues/346)) ([9f6947b](https://github.com/Avunu/site-docs/commit/9f6947b423ba2571c838f3e47f6a60eec1ba3006))
+
 ## [0.5.0](https://github.com/Avunu/site-docs/compare/v0.4.2...v0.5.0) (2026-12-16)
 
 
