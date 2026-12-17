@@ -16,7 +16,7 @@
 [submodule "projects/cloudflare-email-delivery"]
 	path = projects/cloudflare-email-delivery
 	url = https://github.com/Avunu/cloudflare_email_delivery.git
-	branch = main
+	branch = develop
 	shallow = true
 [submodule "projects/data-steward"]
 	path = projects/data-steward
@@ -26,7 +26,7 @@
 [submodule "projects/employee-timeclock"]
 	path = projects/employee-timeclock
 	url = https://github.com/Avunu/employee_timeclock.git
-	branch = main
+	branch = develop
 	shallow = true
 [submodule "projects/erpnext-cis-plus"]
 	path = projects/erpnext-cis-plus
@@ -36,7 +36,7 @@
 [submodule "projects/erpnext-taskview"]
 	path = projects/erpnext-taskview
 	url = https://github.com/Avunu/erpnext_taskview.git
-	branch = main
+	branch = develop
 	shallow = true
 [submodule "projects/esign-webforms"]
 	path = projects/esign-webforms
@@ -61,12 +61,12 @@
 [submodule "projects/mercury-banking-integration"]
 	path = projects/mercury-banking-integration
 	url = https://github.com/Avunu/mercury_banking_integration.git
-	branch = main
+	branch = develop
 	shallow = true
 [submodule "projects/messaging"]
 	path = projects/messaging
 	url = https://github.com/Avunu/messaging.git
-	branch = main
+	branch = develop
 	shallow = true
 [submodule "projects/nixos-dev-workstation"]
 	path = projects/nixos-dev-workstation
@@ -128,6 +128,11 @@
 	url = https://github.com/Avunu/devops-nix.git
 	branch = main
 	shallow = true
+[submodule "projects/nixos-cluster-orchestration"]
+	path = projects/nixos-cluster-orchestration
+	url = https://github.com/Avunu/nixos-cluster-orchestration
+	branch = main
+	shallow = true
 [submodule "projects/nixos-rakazo"]
 	path = projects/nixos-rakazo
 	url = https://github.com/Avunu/nixos-rakazo
@@ -141,7 +146,6 @@
 	path = projects/nixos-samba-dc
 	url = https://github.com/Avunu/nixos-samba-dc
 	branch = main
-
 [submodule "projects/web-addons"]
 	path = projects/web-addons
 	url = https://github.com/Avunu/web-addons.git
@@ -191,9 +195,4 @@
 	path = projects/vertical-auto-repair-addons
 	url = https://github.com/Avunu/vertical-auto-repair-addons.git
 	branch = 18.0
-	shallow = true
-[submodule "projects/nixos-cluster-orchestration"]
-	path = projects/nixos-cluster-orchestration
-	url = https://github.com/Avunu/nixos-cluster-orchestration
-	branch = docs/readme-and-docs
 	shallow = true
