@@ -210,6 +210,17 @@
       "tagline": "A unified chat-style inbox for email and SMS in Frappe and ERPNext, with Twilio texting, group broadcasts, and mail-merge newsletters."
     },
     {
+      "branch": "docs/readme-and-docs",
+      "docs": "docs",
+      "license": "MIT",
+      "name": "nixos-cluster-orchestration",
+      "path": "nixos-cluster-orchestration",
+      "platform": "nixos",
+      "repo": "https://github.com/Avunu/nixos-cluster-orchestration",
+      "slug": "nixos-cluster-orchestration",
+      "tagline": "A NixOS module library for running app containers on a small cluster of encrypted bare-metal machines: Nomad, JuiceFS, Cloudflare Tunnels, sealed boots."
+    },
+    {
       "branch": "main",
       "docs": "docs",
       "license": "MIT",

@@ -192,3 +192,8 @@
 	url = https://github.com/Avunu/vertical-auto-repair-addons.git
 	branch = 18.0
 	shallow = true
+[submodule "projects/nixos-cluster-orchestration"]
+	path = projects/nixos-cluster-orchestration
+	url = https://github.com/Avunu/nixos-cluster-orchestration
+	branch = docs/readme-and-docs
+	shallow = true
