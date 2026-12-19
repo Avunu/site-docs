@@ -42,6 +42,7 @@ import {
 import type { Assertion, Catalog, SiteConfig, LintIssue, NavData, Problem } from "../lib/types.js";
 import { workspaceCatalog } from "./catalog.js";
 import { writeProjectPages } from "./pages.js";
+import { writeRedirects } from "./redirects.js";
 import {
   RegistryError,
   docsPrefix,
@@ -449,6 +450,10 @@ export async function buildWorkspace(o: WorkspaceOptions): Promise<WorkspaceResu
   }
 
   // ---- step 9: publish ----
+  // The pages at the former addresses are written after the assertions, which describe the site's
+  // own pages: a redirect has no header, search or CSP, and is not in the sitemap.
+  const redirects = writeRedirects(jxDist, ws, projects);
+  if (redirects.length > 0) log(`redirects: ${redirects.length} former address(es)`);
   const dist = join(o.root, DIST_DIR);
   replaceDir(jxDist, dist);
   log(`build: ${summary.pages} page(s) of ${projects.length} project(s) written to ${dist}`);

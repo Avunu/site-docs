@@ -94,6 +94,18 @@
         "local": {
           "description": "The project lives in this repository (its documentation is the workspace's own), not in a submodule.",
           "type": "boolean"
+        },
+        "formerly": {
+          "description": "Paths the project was published at before: each address redirects to the project's path. Not a path of another project, and not one of assets, brand, components, data, fonts, images, public, 404.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$",
+            "not": {
+              "enum": ["assets", "brand", "components", "data", "fonts", "images", "public", "404"]
+            }
+          }
         }
       }
     }

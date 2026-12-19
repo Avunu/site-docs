@@ -61,6 +61,8 @@ export interface WorkspaceProject {
   docs: string;
   /** The project lives in this repository (its documentation is the workspace's own), not in a submodule. */
   local?: boolean;
+  /** Former paths of the project: each address redirects to `/<path>/`. */
+  formerly?: string[];
 }
 
 export interface Workspace {
@@ -135,6 +137,7 @@ export const PROJECT_KEYS = [
   "branch",
   "docs",
   "local",
+  "formerly",
 ] as const;
 
 /** Every problem of a parsed `projects.json`, one line each, naming the entry; empty when it is valid. */
@@ -169,6 +172,7 @@ export function validateRegistry(raw: unknown): string[] {
   const paths = new Set<string>();
   const slugs = new Set<string>();
   const repos = new Set<string>();
+  const formerly = new Map<string, string>(); // a former path -> the entry that lists it
   projects.forEach((entry, index) => {
     const where =
       isObject(entry) && typeof entry.path === "string"
@@ -238,7 +242,29 @@ export function validateRegistry(raw: unknown): string[] {
     if (entry.local !== undefined && typeof entry.local !== "boolean") {
       problems.push(`${where}: "local" must be true or false (got ${got(entry.local)})`);
     }
+    if (entry.formerly !== undefined) {
+      if (!Array.isArray(entry.formerly)) {
+        problems.push(`${where}: "formerly" must be a list of paths (got ${got(entry.formerly)})`);
+      } else {
+        for (const old of entry.formerly as unknown[]) {
+          if (typeof old !== "string" || !SLUG.test(old)) {
+            problems.push(
+              `${where}: "formerly" holds lowercase letters, digits, hyphens and underscores (got ${got(old)})`,
+            );
+          } else if ((RESERVED_PATHS as readonly string[]).includes(old)) {
+            problems.push(`${where}: "formerly" may not hold "${old}": the site publishes its own`);
+          } else if (formerly.has(old)) {
+            problems.push(
+              `${where}: "formerly" holds "${old}", which ${formerly.get(old)} lists too`,
+            );
+          } else formerly.set(old, where);
+        }
+      }
+    }
   });
+  for (const [old, where] of formerly) {
+    if (paths.has(old)) problems.push(`${where}: "formerly" holds "${old}", the path of a project`);
+  }
   const sorted = [...paths].sort();
   if (paths.size > 0 && [...paths].some((p, i) => p !== sorted[i])) {
     problems.push(
@@ -281,6 +307,8 @@ export function readRegistry(root: string): Workspace {
         docs: (entry.docs as string | undefined) ?? "docs",
       };
       if (entry.local === true) project.local = true;
+      if (Array.isArray(entry.formerly) && entry.formerly.length > 0)
+        project.formerly = entry.formerly as string[];
       return project;
     }),
   };

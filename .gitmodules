@@ -78,9 +78,9 @@
 	url = https://github.com/Avunu/nixos-micro-desktop.git
 	branch = main
 	shallow = true
-[submodule "projects/nixos-rclone"]
-	path = projects/nixos-rclone
-	url = https://github.com/Avunu/nixos-rclone.git
+[submodule "projects/rclone-nix"]
+	path = projects/rclone-nix
+	url = https://github.com/Avunu/rclone-nix.git
 	branch = main
 	shallow = true
 [submodule "projects/odoo-nix"]
@@ -98,9 +98,9 @@
 	url = https://github.com/Avunu/ui_text_editor.git
 	branch = develop
 	shallow = true
-[submodule "projects/web-kiosk"]
-	path = projects/web-kiosk
-	url = https://github.com/Avunu/web_kiosk.git
+[submodule "projects/nixos-web-kiosk"]
+	path = projects/nixos-web-kiosk
+	url = https://github.com/Avunu/nixos-web-kiosk.git
 	branch = main
 	shallow = true
 [submodule "projects/wordpress-cloudflare-email"]
@@ -123,9 +123,9 @@
 	url = https://github.com/Avunu/wp-cloud-files.git
 	branch = main
 	shallow = true
-[submodule "projects/devops-nix"]
-	path = projects/devops-nix
-	url = https://github.com/Avunu/devops-nix.git
+[submodule "projects/nix-devops"]
+	path = projects/nix-devops
+	url = https://github.com/Avunu/nix-devops.git
 	branch = main
 	shallow = true
 [submodule "projects/nixos-cluster-orchestration"]
@@ -133,18 +133,18 @@
 	url = https://github.com/Avunu/nixos-cluster-orchestration
 	branch = main
 	shallow = true
-[submodule "projects/nixos-rakazo"]
-	path = projects/nixos-rakazo
-	url = https://github.com/Avunu/nixos-rakazo
+[submodule "projects/rakazo-nix"]
+	path = projects/rakazo-nix
+	url = https://github.com/Avunu/rakazo-nix
 	branch = main
 [submodule "projects/nixos-router"]
 	path = projects/nixos-router
 	url = https://github.com/Avunu/nixos-router.git
 	branch = develop
 	shallow = true
-[submodule "projects/nixos-samba-dc"]
-	path = projects/nixos-samba-dc
-	url = https://github.com/Avunu/nixos-samba-dc
+[submodule "projects/samba-nix"]
+	path = projects/samba-nix
+	url = https://github.com/Avunu/samba-nix
 	branch = main
 [submodule "projects/web-addons"]
 	path = projects/web-addons
