@@ -34,6 +34,7 @@ const registry = (extra: Record<string, unknown>[] = []) =>
         license: "Apache-2.0",
         branch: "trunk",
         docs: "documentation/user",
+        formerly: ["before-other"],
       },
       ...extra,
     ],
@@ -75,6 +76,12 @@ describe("two projects, one site", () => {
       expect(existsSync(join(repo.dist, ...route, "index.html")), route.join("/")).toBe(true);
     }
     expect(existsSync(join(repo.dist, "404.html"))).toBe(true);
+    // A former path of a project is published as a redirect page, and is not in the sitemap.
+    expect(page(repo, "before-other")).toContain("url=https://docs.example.org/other/");
+    expect(page(repo, "before-other", "docs")).toContain(
+      "url=https://docs.example.org/other/docs/",
+    );
+    expect(readFileSync(join(repo.dist, "sitemap.xml"), "utf8")).not.toContain("before-other");
     expect(readFileSync(join(repo.dist, "CNAME"), "utf8").trim()).toBe("docs.example.org");
   });
 

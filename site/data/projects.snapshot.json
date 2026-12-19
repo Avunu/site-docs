@@ -196,13 +196,13 @@
       "suite": null
     },
     {
-      "slug": "nixos-rclone",
-      "title": "nixos-rclone",
+      "slug": "rclone-nix",
+      "title": "rclone-nix",
       "platform": "nixos",
       "summary": "A NixOS module and Rust daemon for rclone mounts and two-way sync that pushes local changes in seconds, with Markdown-to-docx conversion built in.",
-      "repo": "https://github.com/Avunu/nixos-rclone",
+      "repo": "https://github.com/Avunu/rclone-nix",
       "page": "https://avunu.net/open-source/nixos-rclone/",
-      "docs": "https://docs.avunu.net/nixos-rclone/",
+      "docs": "https://docs.avunu.net/rclone-nix/",
       "license": "MIT",
       "status": "active",
       "suite": null
@@ -292,13 +292,13 @@
       "suite": null
     },
     {
-      "slug": "web_kiosk",
+      "slug": "nixos-web-kiosk",
       "title": "Web Kiosk",
       "platform": "nixos",
       "summary": "A USB-booting NixOS image that turns an x86 computer into a locked-down Firefox kiosk for a single web page.",
-      "repo": "https://github.com/Avunu/web_kiosk",
+      "repo": "https://github.com/Avunu/nixos-web-kiosk",
       "page": "https://avunu.net/open-source/web_kiosk/",
-      "docs": "https://docs.avunu.net/web-kiosk/",
+      "docs": "https://docs.avunu.net/nixos-web-kiosk/",
       "license": "MIT",
       "status": "stable",
       "suite": null

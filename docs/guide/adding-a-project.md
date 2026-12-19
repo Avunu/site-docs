@@ -90,7 +90,7 @@ A documentation fix in a project that has releases therefore goes live with its 
 
 ## Rename a repository
 
-The `repo` setting changes; the `path` does not, so every address and every link keeps working. In one pull request: change `repo` in `projects.json` and the `url` of the submodule in `.gitmodules`, then run `git submodule sync`. GitHub redirects the old repository address meanwhile, so nothing breaks in between. Update the workflow's `uses:` line only if the renamed repository is this one: GitHub does not redirect `uses:` references to reusable workflows. See [migration](../maintainers/migration.md).
+The `repo` setting changes; the `path` does not, so every address and every link keeps working. In one pull request: change `repo` in `projects.json` and the `url` of the submodule in `.gitmodules`, then run `git submodule sync`. GitHub redirects the old repository address meanwhile, so nothing breaks in between. To move the address as well, change `path` (rename the submodule folder with `git mv projects/<old> projects/<new>`, and the section of `.gitmodules`) and list the old one in `formerly`, so that `/<old>/` and `/<old>/docs/` redirect. A project's own `docs.yml` caller names its `path`: change it there too. Update the workflow's `uses:` line only if the renamed repository is this one: GitHub does not redirect `uses:` references to reusable workflows. See [migration](../maintainers/migration.md).
 
 ## Remove a project
 

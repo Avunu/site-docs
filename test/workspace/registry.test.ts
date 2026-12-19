@@ -110,6 +110,36 @@ describe("validateRegistry", () => {
     expect(problems).toContain('project c: "repo" is used by an earlier project');
   });
 
+  test("formerly lists old paths: valid ones, none reserved, duplicated or in use", () => {
+    const former = (formerly: unknown, over: Record<string, unknown> = {}) =>
+      validateRegistry(registry({}, [project({ formerly, ...over })]));
+    expect(former(["old-name", "old_name"])).toEqual([]);
+    expect(former("old")[0]).toContain('"formerly" must be a list of paths');
+    for (const bad of ["Old", "a/b", "", 3, "-a"]) {
+      expect(former([bad])[0], String(bad)).toContain('"formerly" holds lowercase letters');
+    }
+    expect(former(["assets"])[0]).toContain('"formerly" may not hold "assets"');
+    expect(former(["frappe-nix"])).toEqual([
+      'project frappe-nix: "formerly" holds "frappe-nix", the path of a project',
+    ]);
+    expect(
+      validateRegistry(
+        registry({}, [
+          project({ path: "a", slug: "a", repo: "https://github.com/Avunu/a", formerly: ["old"] }),
+          project({ path: "b", slug: "b", repo: "https://github.com/Avunu/b", formerly: ["old"] }),
+        ]),
+      ),
+    ).toEqual(['project b: "formerly" holds "old", which project a lists too']);
+    expect(
+      validateRegistry(
+        registry({}, [
+          project({ path: "a", slug: "a", repo: "https://github.com/Avunu/a", formerly: ["b"] }),
+          project({ path: "b", slug: "b", repo: "https://github.com/Avunu/b" }),
+        ]),
+      ),
+    ).toEqual(['project a: "formerly" holds "b", the path of a project']);
+  });
+
   test("the text keys are required, bounded and may not hold ${...}", () => {
     expect(validateRegistry(registry({}, [project({ name: undefined })]))).toEqual([
       'project frappe-nix: "name" is required',
@@ -284,6 +314,11 @@ describe("projects.schema.json", () => {
       ["a scheme in the domain", registry({ domain: "https://docs.avunu.net" })],
       ["a gitlab repository", registry({}, [project({ repo: "https://gitlab.com/a/b" })])],
       ["a long tagline", registry({}, [project({ tagline: "x".repeat(201) })])],
+      ["former paths", registry({}, [project({ formerly: ["old", "old_name"] })])],
+      ["a reserved former path", registry({}, [project({ formerly: ["assets"] })])],
+      ["an upper-case former path", registry({}, [project({ formerly: ["Old"] })])],
+      ["a repeated former path", registry({}, [project({ formerly: ["old", "old"] })])],
+      ["former paths that are not a list", registry({}, [project({ formerly: "old" })])],
     ];
     for (const [name, value] of cases) {
       const build = validateRegistry(value).length === 0;

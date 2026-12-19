@@ -55,6 +55,7 @@ tags: [reference, registry, configuration]
 | `branch`   | yes      | The default branch of the repository. "Edit this page" and repository links name it, and a project without a release follows it.                        |
 | `docs`     | no       | The Markdown folder inside the repository, `/`-separated. Default `docs`.                                                                               |
 | `local`    | no       | `true` for a project that lives in this repository (its documentation is in this repository's own `docs/`). No submodule is needed for it.              |
+| `formerly` | no       | A list of paths the project used to be published at. `/<old>/` and `/<old>/docs/` each become a page that redirects to the same address under `path`.   |
 
 ## Validation
 
@@ -74,6 +75,7 @@ The registry is invalid, and nothing is built, when any of these holds. Each mes
 - `branch` is not a branch name that is safe in a URL: a name with `..`, `//`, a space or a quote, or that starts with a dash or a dot, or is longer than 100 characters, is refused.
 - `docs` starts with `/` or has a `..` segment: it must be a folder inside the repository.
 - `local` is not `true` or `false`.
+- `formerly` is not a list of lowercase letters, digits, hyphens and underscores, holds a reserved name, holds a name twice (in one project or in two), or holds the `path` of a project.
 - The projects are not sorted by `path`. Keeping them in order makes a change show as one line.
 
 ## Finding a project's files
@@ -89,6 +91,7 @@ The build stops, naming the folder, when a project's Markdown folder is not ther
 ## What the registry decides
 
 - **Addresses.** A project's landing page is `/<path>/`, its documentation home `/<path>/docs/`, and a page of `docs/guides/install.md` is `/<path>/docs/guides/install/`.
+- **Former addresses.** GitHub Pages cannot redirect, so each path in `formerly` is published as a small page at `/<old>/` and at `/<old>/docs/`, with a refresh and a canonical link to the new address. A deeper page of an old address is not redirected. The build writes these pages after its checks, and they are not in the sitemap.
 - **The project menu.** The site's catalog starts from the bundled snapshot of avunu.net's project catalog, and the registry sets each listed project's `docs` address to `https://<domain>/<path>/`. A project the snapshot does not know yet is added from its registry entry, with its page on avunu.net assumed at `/open-source/<slug>/`. Projects with no `docs` address in the catalog link to their page on avunu.net.
 - **Edit links and repository links.** Each page links into its own project's `repo` and `branch`, in the `docs` folder.
 - **The home page.** It lists the projects that have a `docs` address, grouped by platform and sorted by title.

@@ -70,17 +70,6 @@
       "tagline": "Audited data corrections for Frappe and ERPNext admins, including bulk merge, item-to-variant conversion, and bank clearance fixes, each gated behind a setting."
     },
     {
-      "branch": "main",
-      "docs": "docs",
-      "license": "MIT",
-      "name": "devops-nix",
-      "path": "devops-nix",
-      "platform": "nixos",
-      "repo": "https://github.com/Avunu/devops-nix",
-      "slug": "devops-nix",
-      "tagline": "The shared code and conventions for Avunu Nix projects."
-    },
-    {
       "branch": "18.0",
       "license": "AGPL-3.0-or-later",
       "name": "Avunu EDI addons",
@@ -210,6 +199,18 @@
       "tagline": "A unified chat-style inbox for email and SMS in Frappe and ERPNext, with Twilio texting, group broadcasts, and mail-merge newsletters."
     },
     {
+      "branch": "main",
+      "docs": "docs",
+      "formerly": ["devops-nix", "python-devops-nix"],
+      "license": "MIT",
+      "name": "nix-devops",
+      "path": "nix-devops",
+      "platform": "nixos",
+      "repo": "https://github.com/Avunu/nix-devops",
+      "slug": "nix-devops",
+      "tagline": "The shared code and conventions for Avunu Nix projects."
+    },
+    {
       "branch": "docs/readme-and-docs",
       "docs": "docs",
       "license": "MIT",
@@ -243,28 +244,6 @@
       "tagline": "A low-maintenance NixOS desktop inspired by openSUSE Aeon, set up once and then managed through GNOME Software and Flatpak."
     },
     {
-      "branch": "main",
-      "docs": "docs",
-      "license": "MIT",
-      "name": "nixos-rakazo",
-      "path": "nixos-rakazo",
-      "platform": "nixos",
-      "repo": "https://github.com/Avunu/nixos-rakazo",
-      "slug": "nixos-rakazo",
-      "tagline": "Runs and develops Rakazo, an AI assistant platform, on NixOS, with a development shell and desktop and server modules."
-    },
-    {
-      "branch": "main",
-      "docs": "docs",
-      "license": "MIT",
-      "name": "nixos-rclone",
-      "path": "nixos-rclone",
-      "platform": "nixos",
-      "repo": "https://github.com/Avunu/nixos-rclone",
-      "slug": "nixos-rclone",
-      "tagline": "A NixOS module and Rust daemon for rclone mounts and two-way sync that pushes local changes in seconds, with Markdown-to-docx conversion built in."
-    },
-    {
       "branch": "develop",
       "docs": "docs",
       "license": "MIT",
@@ -278,13 +257,14 @@
     {
       "branch": "main",
       "docs": "docs",
+      "formerly": ["web-kiosk", "web_kiosk"],
       "license": "MIT",
-      "name": "nixos-samba-dc",
-      "path": "nixos-samba-dc",
+      "name": "Web Kiosk",
+      "path": "nixos-web-kiosk",
       "platform": "nixos",
-      "repo": "https://github.com/Avunu/nixos-samba-dc",
-      "slug": "nixos-samba-dc",
-      "tagline": "A Samba Active Directory domain controller, declared as NixOS modules."
+      "repo": "https://github.com/Avunu/nixos-web-kiosk",
+      "slug": "nixos-web-kiosk",
+      "tagline": "A USB-booting NixOS image that turns an x86 computer into a locked-down Firefox kiosk for a single web page."
     },
     {
       "branch": "main",
@@ -309,6 +289,30 @@
       "tagline": "Mail printed Frappe and ERPNext documents as physical letters through PostGrid, by hand or automatically from Notifications."
     },
     {
+      "branch": "main",
+      "docs": "docs",
+      "formerly": ["nixos-rakazo"],
+      "license": "MIT",
+      "name": "rakazo-nix",
+      "path": "rakazo-nix",
+      "platform": "nixos",
+      "repo": "https://github.com/Avunu/rakazo-nix",
+      "slug": "rakazo-nix",
+      "tagline": "Runs and develops Rakazo, an AI assistant platform, on NixOS, with a development shell and desktop and server modules."
+    },
+    {
+      "branch": "main",
+      "docs": "docs",
+      "formerly": ["nixos-rclone"],
+      "license": "MIT",
+      "name": "rclone-nix",
+      "path": "rclone-nix",
+      "platform": "nixos",
+      "repo": "https://github.com/Avunu/rclone-nix",
+      "slug": "rclone-nix",
+      "tagline": "A NixOS module and Rust daemon for rclone mounts and two-way sync that pushes local changes in seconds, with Markdown-to-docx conversion built in."
+    },
+    {
       "branch": "18.0",
       "license": "AGPL-3.0-or-later",
       "name": "Avunu repair addons",
@@ -317,6 +321,18 @@
       "repo": "https://github.com/Avunu/repair-addons",
       "slug": "repair-addons",
       "tagline": "Odoo addons extending Repair (OCA/repair): stages, service templates, purchase order parts, vehicles and timesheet time control."
+    },
+    {
+      "branch": "main",
+      "docs": "docs",
+      "formerly": ["nixos-samba-dc"],
+      "license": "MIT",
+      "name": "samba-nix",
+      "path": "samba-nix",
+      "platform": "nixos",
+      "repo": "https://github.com/Avunu/samba-nix",
+      "slug": "samba-nix",
+      "tagline": "A Samba Active Directory domain controller, declared as NixOS modules."
     },
     {
       "branch": "18.0",
@@ -390,17 +406,6 @@
       "repo": "https://github.com/Avunu/web-addons",
       "slug": "web-addons",
       "tagline": "Odoo addons for the web client, extending OCA/web: the IBM Carbon Design System theme for the Odoo backend."
-    },
-    {
-      "branch": "main",
-      "docs": "docs",
-      "license": "MIT",
-      "name": "Web Kiosk",
-      "path": "web-kiosk",
-      "platform": "nixos",
-      "repo": "https://github.com/Avunu/web_kiosk",
-      "slug": "web_kiosk",
-      "tagline": "A USB-booting NixOS image that turns an x86 computer into a locked-down Firefox kiosk for a single web page."
     },
     {
       "branch": "main",
