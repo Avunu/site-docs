@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/Avunu/site-docs/compare/v0.6.0...v0.7.0) (2026-12-19)
+
+
+### Features
+
+* rename five projects to their new repository names ([#353](https://github.com/Avunu/site-docs/issues/353)) ([0b50fff](https://github.com/Avunu/site-docs/commit/0b50fffb0280aa52ca193ad6be6f1c1b384e27e0))
+
 ## [0.6.0](https://github.com/Avunu/site-docs/compare/v0.5.0...v0.6.0) (2026-12-17)
 
 
