@@ -15,6 +15,17 @@
       "tagline": "Odoo AI provider addons, alongside OCA/ai: Cloudflare Workers AI and AI Gateway for MuK AI."
     },
     {
+      "branch": "main",
+      "docs": "docs",
+      "license": "MIT",
+      "name": "autocraft-nix",
+      "path": "autocraft-nix",
+      "platform": "nixos",
+      "repo": "https://github.com/Avunu/autocraft-nix",
+      "slug": "autocraft-nix",
+      "tagline": "AutoCraft on NixOS: the server, its Task Runner and a repository status page, as packages and modules."
+    },
+    {
       "branch": "develop",
       "docs": "docs",
       "license": "MIT",
