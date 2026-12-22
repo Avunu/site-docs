@@ -26,10 +26,10 @@
     "upgrade": "npx npm-check-updates -u && npm install && npm audit fix"
   },
   "dependencies": {
-    "@jxsuite/compiler": "11.5.0",
-    "@jxsuite/parser": "5.4.1",
-    "@jxsuite/runtime": "9.3.0",
-    "@jxsuite/search": "0.6.12",
+    "@jxsuite/compiler": "12.2.0",
+    "@jxsuite/parser": "6.0.2",
+    "@jxsuite/runtime": "10.2.0",
+    "@jxsuite/search": "0.6.15",
     "yaml": "2.9.1"
   },
   "devDependencies": {
