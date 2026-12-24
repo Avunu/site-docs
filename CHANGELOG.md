@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.0](https://github.com/Avunu/site-docs/compare/v0.7.0...v0.8.0) (2026-12-24)
+
+
+### Features
+
+* add autocraft-nix to the site ([#365](https://github.com/Avunu/site-docs/issues/365)) ([aa0c641](https://github.com/Avunu/site-docs/commit/aa0c6417f8f785dcde80b685c1761a6ae93aae60))
+
+
+### Bug Fixes
+
+* **deps:** Bump the jx group with 4 updates ([#360](https://github.com/Avunu/site-docs/issues/360)) ([661d221](https://github.com/Avunu/site-docs/commit/661d221f0fd6b353752d5a37f5c2a128bec5549a))
+
 ## [0.7.0](https://github.com/Avunu/site-docs/compare/v0.6.0...v0.7.0) (2026-12-19)
 
 
