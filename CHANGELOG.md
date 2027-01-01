@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/Avunu/site-docs/compare/v0.8.0...v0.8.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **check-docs:** fetch only the calling project ([#391](https://github.com/Avunu/site-docs/issues/391)) ([ea8fc7f](https://github.com/Avunu/site-docs/commit/ea8fc7f115eece7200747db862c9a45ff014d9ea))
+
 ## [0.8.0](https://github.com/Avunu/site-docs/compare/v0.7.0...v0.8.0) (2026-12-24)
 
 
