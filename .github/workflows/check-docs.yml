@@ -22,14 +22,13 @@ name: Check docs
 #
 # What it does: checks out this repository at the commit the caller pinned in `uses:` (this workflow
 # reads it from `job.workflow_sha`, so the tool and this file are always one revision: changing the pin
-# changes both) with every project's submodule except the calling one, checks out the caller's pull
-# request into a folder of its own, then runs the workspace check for that one project with the caller's
-# checkout in place of its submodule:
+# changes both) without its submodules, checks out the caller's pull request into a folder of its own,
+# then runs the workspace check for that one project with the caller's checkout in place of its submodule:
 #
 #   node build/cli.js check --only <path> --source <path>=<the caller's checkout>
 #
-# So a project's pull request is judged exactly as the site will build it, links to the other projects
-# included. The project must already be in projects.json.
+# Those two checkouts are all it fetches: `--only` builds and reads the one project, so no other project's
+# repository is needed. The project must already be in projects.json.
 #
 # The token is read-only and there are no secrets, nothing is published and the caller's code never runs:
 # its checkout is read as documents by this repository's tool, nothing in it is installed or executed.
@@ -91,7 +90,7 @@ jobs:
             exit 1
           fi
 
-      # This repository, at the caller's pin, without its submodules: the calling project's is not wanted.
+      # This repository, at the caller's pin, without its submodules: the check reads the caller's alone.
       - name: Check out the workspace
         uses: actions/checkout@v7.0.1
         with:
@@ -117,15 +116,6 @@ jobs:
             echo "::error title=path::'$PROJECT' is not in projects.json of the documentation workspace: register the project there first"
             exit 1
           fi
-
-      # Every other project, shallow and over https alone. The list is the registry's, not .gitmodules.
-      - name: Fetch the other projects
-        working-directory: workspace
-        env:
-          GIT_ALLOW_PROTOCOL: https
-        run: |
-          jq -r --arg path "$PROJECT" '.projects[] | select(.local != true and .path != $path) | "projects/" + .path' projects.json \
-            | xargs -r git submodule update --init --depth 1 --
 
       - name: Set up Node.js
         uses: actions/setup-node@v7.2.0

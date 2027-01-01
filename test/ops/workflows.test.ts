@@ -681,6 +681,13 @@ describe("check-docs.yml", () => {
     ]);
   });
 
+  test("fetches no other project: the two checkouts are all, without submodules", () => {
+    for (const step of job?.steps ?? []) {
+      expect(step.with ?? {}, step.name).not.toHaveProperty("submodules");
+      expect(step.run ?? "", step.name).not.toMatch(/\bgit\b|\bgh\b|\bcurl\b/);
+    }
+  });
+
   test("the one literal is the workspace repository, said once and explained", () => {
     expect(check.text.match(/Avunu\//g)).toHaveLength(1);
     expect(check.doc.env).toEqual({ WORKSPACE_REPOSITORY: "Avunu/site-docs" });
@@ -796,57 +803,5 @@ describe("check-docs.yml", () => {
         expect(refused.out).toContain("'delta' is not in projects.json");
       },
     );
-
-    test.skipIf(!hasJq)(
-      "fetches every project except the calling one and the local one, shallowly",
-      () => {
-        const dir = tempDir();
-        writeFileSync(join(dir, "projects.json"), registry);
-        const bin = join(dir, "bin");
-        mkdirSync(bin);
-        writeFileSync(
-          join(bin, "git"),
-          '#!/usr/bin/env bash\nprintf "git %s\\n" "$*" > "$FAKE_LOG"\n',
-        );
-        chmodSync(join(bin, "git"), 0o755);
-        const log = join(dir, "log");
-        const script = runOf(check, "check", "Fetch the other projects");
-        const result = bash(script, dir, {
-          PATH: `${bin}:${process.env.PATH ?? ""}`,
-          FAKE_LOG: log,
-          PROJECT: "beta",
-          GIT_ALLOW_PROTOCOL: "https",
-        });
-        expect(result.code, result.out).toBe(0);
-        expect(readFileSync(log, "utf8")).toBe(
-          "git submodule update --init --depth 1 -- projects/alpha projects/gamma\n",
-        );
-        expect(stepNamed(job?.steps, "Fetch the other projects").env).toEqual({
-          GIT_ALLOW_PROTOCOL: "https",
-        });
-      },
-    );
-
-    test.skipIf(!hasJq)("fetches nothing when the calling project is the only one", () => {
-      const dir = tempDir();
-      writeFileSync(
-        join(dir, "projects.json"),
-        JSON.stringify({
-          projects: [{ path: "alpha", repo: "https://github.com/Avunu/alpha", branch: "main" }],
-        }),
-      );
-      const bin = join(dir, "bin");
-      mkdirSync(bin);
-      writeFileSync(join(bin, "git"), '#!/usr/bin/env bash\necho called >> "$FAKE_LOG"\n');
-      chmodSync(join(bin, "git"), 0o755);
-      writeFileSync(join(dir, "log"), "");
-      const result = bash(runOf(check, "check", "Fetch the other projects"), dir, {
-        PATH: `${bin}:${process.env.PATH ?? ""}`,
-        FAKE_LOG: join(dir, "log"),
-        PROJECT: "alpha",
-      });
-      expect(result.code, result.out).toBe(0);
-      expect(readFileSync(join(dir, "log"), "utf8")).toBe("");
-    });
   });
 });

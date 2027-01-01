@@ -51,10 +51,9 @@ Steps, with `contents: read` and no secret:
 1. Find the revision of the tool (`ref`, else the commit of this workflow file) and validate it and `path` against a strict pattern.
 2. Check out this repository at that revision, without its submodules, into `workspace/`; check out the calling project's pull request into `project/`.
 3. Fail with a plain message when `path` is not in `projects.json`.
-4. Fetch every other project as a submodule, shallow and over https only.
-5. `npm ci --ignore-scripts`, `npm run build`, then `CI=true node build/cli.js check --only <path> --source <path>=<the project's checkout>`.
+4. `npm ci --ignore-scripts`, `npm run build`, then `CI=true node build/cli.js check --only <path> --source <path>=<the project's checkout>`.
 
-The project's pull request is judged exactly as the site will build it, links to the other projects included. Its code is never installed or executed: it is read as documents. The trigger belongs to the caller and must be `pull_request`, `push` or `workflow_dispatch`, never `pull_request_target` or `workflow_run`. See [adding a project](../guide/adding-a-project.md#check-a-projects-own-pull-requests) for the caller.
+The project's pages are judged as the site will build them. No other project's repository is fetched, because `--only` reads the one project: a link to another project's page by its full address is not followed, and a site-relative one is reported as missing ([links](../guide/writing-docs.md#links-and-images)). The project's code is never installed or executed: it is read as documents. The trigger belongs to the caller and must be `pull_request`, `push` or `workflow_dispatch`, never `pull_request_target` or `workflow_run`. See [adding a project](../guide/adding-a-project.md#check-a-projects-own-pull-requests) for the caller.
 
 The repository that supplies the tool is named once inside the workflow (`WORKSPACE_REPOSITORY`), because inside a called workflow `github.repository` is the caller's.
 
